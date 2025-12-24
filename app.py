@@ -43,19 +43,40 @@ def add_task():
 
 @app.route('/complete/<int:task_id>')
 def complete_task(task_id):
-    """Marcar tarea como completada"""
+    """Marcar tarea como completada con validación"""
+    task_found = False
+
     for task in tasks:
         if task['id'] == task_id:
-            task['completed'] = True
+            task_found = True
+
+            #  Validación: evitar marcar dos veces
+            if not task['completed']:
+                task['completed'] = True
+                task['completed_at'] = datetime.now().strftime("%Y-%m-%d %H:%M")
             break
+
+    #  Validación: si no existe la tarea, no hacer nada
+    if not task_found:
+        print(f"⚠️ Tarea con id {task_id} no encontrada")
+
     return redirect(url_for('index'))
 
 @app.route('/delete/<int:task_id>')
 def delete_task(task_id):
-    """Eliminar tarea"""
+    """Eliminar tarea con validación básica"""
     global tasks
-    tasks = [t for t in tasks if t['id'] != task_id]
+
+    #  Validación: verificar si la tarea existe
+    task_exists = any(t['id'] == task_id for t in tasks)
+
+    if task_exists:
+        tasks = [t for t in tasks if t['id'] != task_id]
+    else:
+        print(f"⚠️ Intento de eliminar tarea inexistente: {task_id}")
+
     return redirect(url_for('index'))
+
 
 if __name__ == '__main__':
     print("🚀 TaskFlow Academic iniciado en http://localhost:5000")

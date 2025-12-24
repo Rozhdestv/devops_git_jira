@@ -1,4 +1,4 @@
-🚀 TaskFlow Academic - Proyecto DevOps
+🚀 Proyecto Academico - Proyecto DevOps Laboratorio
 Sistema de gestión de tareas académicas para demostración práctica de flujo DevOps con Jira + Git + Python.
 
 📦 INSTALACIÓN Y EJECUCIÓN
@@ -10,17 +10,11 @@ Conexión a internet
 
 Pasos para ejecutar:
 bash# 1. Clonar el repositorio
-git clone https://github.com/TU-USUARIO/taskflow-academic.git
+git clone https://github.com/Rozhdestv/devops_git_jira.git
 cd taskflow-academic
 
 # 2. Crear entorno virtual (opcional pero recomendado)
 python -m venv venv
-
-# Activar entorno virtual:
-# En Windows:
-venv\Scripts\activate
-# En Mac/Linux:
-source venv/bin/activate
 
 # 3. Instalar dependencias
 pip install -r requirements.txt

@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Academic - Gestión de Tareas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .stats {
+            background: #3498db;
+            color: white;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        form {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        input[type="text"], input[type="date"] {
+            width: calc(50% - 10px);
+            padding: 10px;
+            margin-right: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #229954;
+        }
+        .task-section {
+            background: white;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .task {
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #3498db;
+            background: #ecf0f1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .task.completed {
+            border-left-color: #27ae60;
+            opacity: 0.7;
+        }
+        .task-info {
+            flex-grow: 1;
+        }
+        .task-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .task-date {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+        .task-actions a {
+            margin-left: 10px;
+            padding: 5px 10px;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 0.9em;
+        }
+        .btn-complete {
+            background: #27ae60;
+            color: white;
+        }
+        .btn-delete {
+            background: #e74c3c;
+            color: white;
+        }
+        .empty {
+            text-align: center;
+            color: #95a5a6;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>📚 TaskFlow Academic</h1>
+    
+    <div class="stats">
+        <strong>📊 Total de tareas:</strong> {{ total }} | 
+        <strong>✅ Completadas:</strong> {{ completed_tasks|length }} | 
+        <strong>⏳ Pendientes:</strong> {{ pending_tasks|length }}
+    </div>
+
+    <form action="/add" method="POST">
+        <h3>➕ Agregar Nueva Tarea</h3>
+        <input type="text" name="title" placeholder="Título de la tarea" required>
+        <input type="date" name="date" required>
+        <button type="submit">Agregar</button>
+    </form>
+
+    <div class="task-section">
+        <h2>⏳ Tareas Pendientes</h2>
+        {% if pending_tasks %}
+            {% for task in pending_tasks %}
+            <div class="task">
+                <div class="task-info">
+                    <div class="task-title">{{ task.title }}</div>
+                    <div class="task-date">📅 Fecha: {{ task.date }}</div>
+                </div>
+                <div class="task-actions">
+                    <a href="/complete/{{ task.id }}" class="btn-complete">✓ Completar</a>
+                    <a href="/delete/{{ task.id }}" class="btn-delete">✗ Eliminar</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">¡No hay tareas pendientes! 🎉</div>
+        {% endif %}
+    </div>
+
+    <div class="task-section">
+        <h2>✅ Tareas Completadas</h2>
+        {% if completed_tasks %}
+            {% for task in completed_tasks %}
+            <div class="task completed">
+                <div class="task-info">
+                    <div class="task-title">{{ task.title }}</div>
+                    <div class="task-date">📅 Fecha: {{ task.date }}</div>
+                </div>
+                <div class="task-actions">
+                    <a href="/delete/{{ task.id }}" class="btn-delete">✗ Eliminar</a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty">Aún no has completado ninguna tarea</div>
+        {% endif %}
+    </div>
+
+    <footer style="text-align: center; margin-top: 30px; color: #7f8c8d;">
+        <p>TaskFlow Academic - Demostración DevOps 2025</p>
+    </footer>
+</body>
+</html>
